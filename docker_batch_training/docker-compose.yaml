@@ -1,0 +1,7 @@
+name: demo-compose-s3-train
+services:
+  trainer:
+    build: .
+    env_file: .env
+    volumes:
+      - ./artifacts:/artifacts
