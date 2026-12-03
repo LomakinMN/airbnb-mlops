@@ -1,0 +1,28 @@
+name: hse-fastapi-airbnb-pipeline
+services:
+  trainer:
+    build: .
+    env_file: .env
+    command: ["python", "train.py"]
+    environment:
+      MODEL_PATH: /artifacts/airbnb_pipeline.pkl
+    volumes:
+      - model-data:/artifacts
+  api:
+    build: .
+    environment:
+      MODEL_PATH: /artifacts/airbnb_pipeline.pkl
+    volumes:
+      - model-data:/artifacts:ro
+    ports:
+      - "127.0.0.1:8023:8000"
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [ "CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)" ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  model-data:

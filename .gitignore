@@ -6,3 +6,5 @@ data/
 .DS_Store
 secretkeys.py
 docker2/
+02_seminar_wine_training.ipynb
+docker_api/
