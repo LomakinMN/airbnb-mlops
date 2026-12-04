@@ -5,6 +5,15 @@
 
 1 часть:
 
+env ключи для s3:
+
+- AWS_ACCESS_KEY_ID
+- AWS_SECRET_ACCESS_KEY
+- AWS_DEFAULT_REGION
+- S3_ENDPOINT_URL
+- S3_BUCKET
+- S3_KEY
+
 - 01_read_data.ipynb - Чтение данных из S3 с обработкой ошибок (Часть задания 1)
 - 01_training.ipynb - Обучение модели и вывод ее метрик без пайплайнов (Задание 2)
 - 02_pipeline.ipynb - Обучение модели и вывод ее метрик с пайплайнами (Задание 3)
