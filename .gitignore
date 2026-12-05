@@ -8,3 +8,7 @@ secretkeys.py
 docker2/
 02_seminar_wine_training.ipynb
 docker_api/
+mlflow_seminar.ipynb
+mlruns/
+mlflow.db
+artifacts_airbnb_mlflow/
