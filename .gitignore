@@ -12,3 +12,4 @@ mlflow_seminar.ipynb
 mlruns/
 mlflow.db
 artifacts_airbnb_mlflow/
+testing_exes.ipynb
