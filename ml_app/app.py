@@ -2,7 +2,7 @@ import pickle
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
-from airbnb_common import FEATURES, MODEL_PATH, MODEL_VERSION, frame
+from ml_app.airbnb_common import FEATURES, MODEL_PATH, MODEL_VERSION, frame
 
 @asynccontextmanager
 async def lifespan(app):

@@ -20,6 +20,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
+from dotenv import load_dotenv 
 
 FEATURES = ['listing_id', 'snapshot_date', 'latitude', 
             'longitude', 'accommodates','bathrooms', 'bedrooms', 'beds', 'minimum_nights','neighbourhood_cleansed', 'property_type', 'room_type', 'price']
@@ -43,12 +44,13 @@ def frame(rows):
     return pd.DataFrame(rows, columns=FEATURES)
 
 
-# Для отладки самого скрипта без докера .env файл загружаю дотенвом
-# from dotenv import load_dotenv 
-# load_dotenv() 
+
+
+
 
 
 def read_s3_csv():
+    load_dotenv() 
     required = ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "S3_BUCKET", "S3_KEY"]
     missing = [key for key in required if not os.getenv(key) or os.environ[key] == "REPLACE_ME"]
     if missing:
@@ -64,21 +66,7 @@ def read_s3_csv():
         return pd.read_csv(body)
 
 
-def train_model():
-    parser = argparse.ArgumentParser(description="Скачать CSV из S3 и обучить простой pipeline")
-    parser.add_argument("--input", help="Локальный CSV вместо S3; используется в дополнительных примерах")
-    parser.add_argument("--output-dir", default="/artifacts")
-    args = parser.parse_args()
-    data = pd.read_csv(args.input) if args.input else read_s3_csv()
-    data = data.drop(columns=['listing_id', 'snapshot_date'])
-    if "price" not in data.columns:
-        raise ValueError("В CSV нужна колонка price — цена аренды")
-    X = data.drop(columns="price")
-    y = data["price"]
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.25, random_state=42
-    )
+def only_pipeline():
     numeric_columns = ["bathrooms", "bedrooms", "beds", "minimum_nights","accommodates","latitude","longitude"]
     category_columns = ["neighbourhood_cleansed", "property_type", "room_type"]
 
@@ -103,6 +91,52 @@ def train_model():
         min_samples_leaf=5,
         n_jobs=-1
     ))])
+
+    return pipeline
+
+
+
+def train_model():
+    parser = argparse.ArgumentParser(description="Скачать CSV из S3 и обучить простой pipeline")
+    parser.add_argument("--input", help="Локальный CSV вместо S3; используется в дополнительных примерах")
+    parser.add_argument("--output-dir", default="/artifacts")
+    args = parser.parse_args()
+    data = pd.read_csv(args.input) if args.input else read_s3_csv()
+    data = data.drop(columns=['listing_id', 'snapshot_date'])
+    if "price" not in data.columns:
+        raise ValueError("В CSV нужна колонка price — цена аренды")
+    X = data.drop(columns="price")
+    y = data["price"]
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.25, random_state=42
+    )
+    # numeric_columns = ["bathrooms", "bedrooms", "beds", "minimum_nights","accommodates","latitude","longitude"]
+    # category_columns = ["neighbourhood_cleansed", "property_type", "room_type"]
+
+    # numeric_pipeline = Pipeline([
+    # ('fill', SimpleImputer(strategy='median')),
+    # ('scale', StandardScaler())])
+
+    # categorical_pipeline = Pipeline([
+    # ('fill', SimpleImputer(strategy='constant', fill_value='missing')),
+    # ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False))])
+
+    # preprocessor = ColumnTransformer([
+    # ('numbers', numeric_pipeline, numeric_columns),
+    # ('category', categorical_pipeline, category_columns)], remainder='drop')
+
+    # pipeline = Pipeline([
+    # ('prepare', preprocessor),
+    # ('model', RandomForestRegressor(
+    #     n_estimators=100,
+    #     max_depth=None,
+    #     random_state=42,
+    #     min_samples_leaf=5,
+    #     n_jobs=-1
+    # ))])
+
+    pipeline = only_pipeline()
 
     pipeline.fit(X_train, y_train)
 
