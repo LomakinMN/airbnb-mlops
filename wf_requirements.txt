@@ -5,3 +5,14 @@ boto3==1.37.38
 scikit-learn==1.6.1
 pandas==2.2.3
 pytest==9.2.0
+python-dotenv==1.2.4
+mlflow==3.18.0
+numpy==2.4.6
+
+
+
+
+
+
+
+
