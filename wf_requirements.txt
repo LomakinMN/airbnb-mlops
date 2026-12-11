@@ -8,6 +8,8 @@ pytest==9.2.0
 python-dotenv==1.2.4
 mlflow==3.18.0
 numpy==2.4.6
+streamlit==1.68.0
+
 
 
 
