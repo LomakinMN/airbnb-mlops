@@ -39,6 +39,13 @@ env ключи для s3:
         - `curl http://127.0.0.1:8023/health` - проверки работы самого api и модели
         - `curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @single_req.json` единичное предсказание
         - `curl -X POST http://127.0.0.1:8000/predict-batch -H "Content-Type: application/json" -d @batch_req.json` - batch предсказание
+
+2 часть:
+
+- 03_mlflow.ipynb - использование mlflow и сравнение запусков
+- tests/ - тесты, запуск всех через `pytest`
+- .github/workflows/01_tests.yaml - github actions запуск тестов pytest, статистика запусков в github на вкладке actions
+- app.py - streamlit приложение, запуск через `streamlit run app.py`, требуется 2 .csv файла с разными выборками
  
 
 
