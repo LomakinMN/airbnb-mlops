@@ -24,30 +24,13 @@ from dotenv import load_dotenv
 
 FEATURES = ['listing_id', 'snapshot_date', 'latitude', 
             'longitude', 'accommodates','bathrooms', 'bedrooms', 'beds', 'minimum_nights','neighbourhood_cleansed', 'property_type', 'room_type', 'price']
-# ["alcohol", "color_intensity"]
 
 MODEL_VERSION = "airbnb-demo-1"
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", str(Path(__file__).with_name("airbnb_pipeline.pkl"))))
 
-# def train_model():
-#     wine = load_wine(as_frame=True)
-#     X_train, X_test, y_train, y_test = train_test_split(
-#         wine.data[FEATURES], wine.target,
-#         test_size=0.25, stratify=wine.target, random_state=42
-#     )
-#     model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
-#     model.fit(X_train, y_train)
-#     print(f"accuracy={accuracy_score(y_test, model.predict(X_test)):.3f}")
-#     return model
 
 def frame(rows):
     return pd.DataFrame(rows, columns=FEATURES)
-
-
-
-
-
-
 
 def read_s3_csv():
     load_dotenv() 
@@ -111,30 +94,6 @@ def train_model():
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.25, random_state=42
     )
-    # numeric_columns = ["bathrooms", "bedrooms", "beds", "minimum_nights","accommodates","latitude","longitude"]
-    # category_columns = ["neighbourhood_cleansed", "property_type", "room_type"]
-
-    # numeric_pipeline = Pipeline([
-    # ('fill', SimpleImputer(strategy='median')),
-    # ('scale', StandardScaler())])
-
-    # categorical_pipeline = Pipeline([
-    # ('fill', SimpleImputer(strategy='constant', fill_value='missing')),
-    # ('encode', OneHotEncoder(handle_unknown='ignore', sparse_output=False))])
-
-    # preprocessor = ColumnTransformer([
-    # ('numbers', numeric_pipeline, numeric_columns),
-    # ('category', categorical_pipeline, category_columns)], remainder='drop')
-
-    # pipeline = Pipeline([
-    # ('prepare', preprocessor),
-    # ('model', RandomForestRegressor(
-    #     n_estimators=100,
-    #     max_depth=None,
-    #     random_state=42,
-    #     min_samples_leaf=5,
-    #     n_jobs=-1
-    # ))])
 
     pipeline = only_pipeline()
 

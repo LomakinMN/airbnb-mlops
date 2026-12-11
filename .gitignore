@@ -13,3 +13,5 @@ mlruns/
 mlflow.db
 artifacts_airbnb_mlflow/
 testing_exes.ipynb
+artifacts/
+data.py
